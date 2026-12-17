@@ -118,8 +118,8 @@ a:focus-visible{outline:2px solid var(--text);outline-offset:4px}
 .label li + li{margin-top:8px}
 .label span{color:var(--muted)}
 .label small{font-size:var(--fs-e);line-height:1.5;color:var(--muted)}
-@media (min-width:768px){.recordings{columns:2}}
-@media (min-width:1024px){.recordings{columns:3}}
+@media (min-width:768px){.recordings{columns:2}.label:nth-child(6){margin-bottom:0}.label:nth-child(7){break-before:column}}
+@media (min-width:1024px){.recordings{columns:3}.label:nth-child(7){margin-bottom:0}.label:nth-child(8){break-before:column}}
 
 /* Contact */
 .contact{row-gap:32px}
