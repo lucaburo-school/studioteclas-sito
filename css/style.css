@@ -1,0 +1,139 @@
+/* Studio Teclas: un solo foglio per index.html e pictures.html */
+@font-face{font-family:"Space Grotesk";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/space-grotesk-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/space-grotesk-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Mono";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/space-mono-latin-400-normal.woff2") format("woff2")}
+
+:root{
+  --bg:#111111;--text:#f2f2f2;--muted:#9a9a9a;--rule:#2a2a2a;
+  --accent: #ffb000; /* alternativa da provare: arancio segnale #ff6a2b */
+  --sans:"Space Grotesk",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+
+  /* impaginazione */
+  --margin:24px;--gutter:24px;--gap:64px;--header:56px;
+
+  /* misure del testo: (a) sta in .hero h1 */
+  --fs-b:clamp(28px,3.2vw,44px);
+  --fs-c:clamp(20px,2vw,26px);
+  --fs-d:16px;
+  --fs-e:13px;
+}
+@media (min-width:768px){:root{--margin:32px;--gap:96px;--fs-d:17px}}
+@media (min-width:1024px){:root{--margin:48px;--gap:128px}}
+
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 var(--fs-d)/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block}
+ul{list-style:none}
+h1,h2,h3{font-weight:500}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible,a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+
+.wrap{width:calc(100% - 2*var(--margin));max-width:1200px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.grid > *{grid-column:1/-1}
+
+/* ---------- intestazione ---------- */
+.site-header{position:fixed;z-index:10;inset:0 0 auto;height:var(--header);background:var(--bg);box-shadow:0 1px 0 var(--rule);transition:background-color .2s,box-shadow .2s}
+.site-header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.site-name{font-weight:500;white-space:nowrap;transition:opacity .2s}
+.site-header nav{display:flex;gap:16px;font:400 var(--fs-e)/1.5 var(--mono);color:var(--muted)}
+.site-header nav a[aria-current]{color:var(--text)}
+.site-header .wide,.site-header .mid{display:none}
+.site-header.over-hero{background:transparent;box-shadow:0 1px 0 transparent}
+.over-hero .site-name{opacity:0;visibility:hidden}
+@media (min-width:430px){.site-header .mid{display:inline}}
+@media (min-width:768px){
+  .site-header nav{gap:32px}
+  .site-header .wide{display:inline}
+}
+@media (prefers-reduced-motion:reduce){.site-header,.site-name{transition:none}}
+
+/* ---------- apertura ---------- */
+/* --k: 1 / larghezza del testo in em (Space Grotesk 500, -0.03em), cosi' le
+   lettere vanno da bordo a bordo della griglia. --top: altezza, dal fondo,
+   a cui arrivano le lettere; foto e velo si regolano su questa misura. */
+.hero{
+  --k:.1668;--base:64px;--zoom:118%;--lines:.72;
+  --fs:calc(min(1200px,100vw - 2*var(--margin))*var(--k));
+  --top:calc(var(--base) + var(--fs)*var(--lines));
+  position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--bg)
+}
+/* La foto copre tutta l'apertura, agganciata al fondo. Altezza minima
+   perche' IRON/POL (a .368 dal fondo della foto) resti 96px sopra le lettere. */
+.hero img{
+  position:absolute;left:0;bottom:0;width:100%;height:max(100%,var(--zoom),calc((var(--top) + 96px)/.368));
+  object-fit:cover;object-position:30% 100%
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom,rgba(17,17,17,.9) 0,rgba(17,17,17,.88) 40px,rgba(17,17,17,0) 160px),
+    linear-gradient(to top,#111111 0,rgba(17,17,17,.94) var(--base),rgba(17,17,17,.82) var(--top),rgba(17,17,17,.5) calc(var(--top) + 48px),rgba(17,17,17,.15) calc(var(--top) + 96px),rgba(17,17,17,0) calc(var(--top) + 144px))
+}
+.hero .wrap{position:absolute;z-index:1;inset:auto 0 var(--base);container-type:inline-size}
+.hero h1{
+  font-size:var(--fs);font-size:calc(100cqi*var(--k));
+  line-height:.9;letter-spacing:-.03em;color:var(--accent);white-space:nowrap;
+  text-indent:-.041em;       /* toglie il bianco a sinistra della S */
+  margin-bottom:-.104em      /* la base delle lettere, non il riquadro, sta a --base */
+}
+@media (max-width:767px){.hero{--base:48px}}
+@media (max-width:1023px) and (orientation:portrait){
+  .hero{--k:.3390;--lines:1.62;--zoom:100%}
+  .hero h1 span{display:block}
+  .hero h1 span + span{text-indent:-.025em}
+}
+
+/* ---------- sezioni ---------- */
+.section{margin-top:var(--gap);border-top:1px solid var(--rule);padding-top:24px;scroll-margin-top:var(--header)}
+.section-title{font-size:var(--fs-b);line-height:1.1;margin-bottom:48px}
+.gallery-page{padding-top:var(--header)}
+.gallery-page .section{margin-top:64px}
+@media (min-width:768px){.gallery-page .section{margin-top:96px}}
+
+/* Services */
+.services{row-gap:48px}
+.services .number{font:400 var(--fs-e)/1.5 var(--mono);color:var(--accent);margin-bottom:16px}
+.services h3{font-size:var(--fs-c);line-height:1.25;margin-bottom:8px}
+.services h3 + p{color:var(--muted)}
+@media (min-width:768px){.services > *{grid-column:span 4}}
+
+/* Team */
+.team{row-gap:48px}
+.portrait{position:relative;aspect-ratio:1;overflow:hidden;margin-bottom:16px}
+.portrait img{width:100%;height:100%;object-fit:cover}
+/* foto orizzontale 3:2: quadrato di 3/4 dell'altezza, centrato sulla persona */
+.portrait .crop-daniele{position:absolute;left:0;top:-2.5%;width:200%;max-width:none;height:auto}
+@media (min-width:768px){.team > *{grid-column:span 6}}
+
+/* Selected recordings */
+.recordings{column-gap:var(--gutter)}
+.label{break-inside:avoid;margin-bottom:32px}
+.label:last-child{margin-bottom:0}
+.label h3{font:400 var(--fs-d)/1.55 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:16px}
+.label li + li{margin-top:8px}
+.label span{color:var(--muted)}
+.label small{font-size:var(--fs-e);line-height:1.5;color:var(--muted)}
+@media (min-width:768px){.recordings{columns:2}}
+@media (min-width:1024px){.recordings{columns:3}}
+
+/* Contact */
+.contact{row-gap:32px}
+.contact .email{font-size:var(--fs-c);font-weight:500;line-height:1.25;color:var(--accent)}
+.contact .phone + .phone{margin-top:8px}
+.contact .place{margin-top:16px;color:var(--muted)}
+@media (min-width:768px){.contact{align-items:baseline}.contact > *{grid-column:span 6}}
+
+/* Pictures */
+.pictures{display:grid;gap:8px}
+.pictures img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.pictures .pos-d{object-position:50% 45%}
+.pictures .pos-o{object-position:50% 7%}
+@media (min-width:768px){.pictures{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Piede */
+.site-footer{margin-top:var(--gap);border-top:1px solid var(--rule);padding:24px 0 48px;font-size:var(--fs-e);line-height:1.5;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}

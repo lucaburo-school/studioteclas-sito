@@ -1,0 +1,15 @@
+# Solo i file del sito vanno online
+.DS_Store
+prova-caratteri/
+schermate/
+node_modules/
+package.json
+package-lock.json
+*.py
+__pycache__/
+check*.js
+shots*.js
+playwright*
+test-results/
+img/src/
+img/sizes.json
