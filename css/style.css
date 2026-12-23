@@ -167,7 +167,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offse
   .contact{font-size:var(--fs-c)}
   .contact > *{grid-column:span 6}
 }
-@media (min-width:1024px){
+@media (min-width:1080px){
   .contact .who{display:inline}
   .contact .sep{display:inline}
 }
@@ -191,6 +191,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offse
 
 /* Foto a schermo intero */
 .viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:rgba(17,17,17,.96);color:var(--text);overflow:hidden;overscroll-behavior:contain;animation:viewer .15s}
+.viewer:focus{outline:none}
 .viewer::backdrop{background:none}
 .viewer-photo{height:100%;display:flex;align-items:center;justify-content:center}
 .viewer-photo img{--h:calc(100vh - 48px);width:min(100vw - 48px,var(--h)*var(--ratio));height:auto;aspect-ratio:var(--ratio);object-fit:contain;opacity:0;transition:opacity .15s}
