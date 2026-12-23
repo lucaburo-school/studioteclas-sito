@@ -155,6 +155,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offse
 @media (min-width:768px){.recordings{columns:2}.label:nth-child(6){margin-bottom:0}.label:nth-child(7){break-before:column}}
 @media (min-width:1024px){.recordings{columns:3}.label:nth-child(7){margin-bottom:0}.label:nth-child(8){break-before:column}}
 
+/* Dischi: "Listen" e tendina coi portali (js/listen.js) */
+/* il titolo è uno span: riprende l'aspetto del testo attorno, non quello degli interpreti */
+.label .listen [role=button]{color:inherit;font:inherit;letter-spacing:inherit}
+.listen{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.listen [role=button]:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.cue{position:absolute;z-index:1;padding:0 0 0 .6em;background:var(--bg);color:var(--accent);opacity:0;pointer-events:none;transition:opacity .15s}
+.listen.open [role=button]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media (hover:hover){.listen [role=button]:hover,.listen:hover [role=button]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
+.cue.on{opacity:1}
+.cue.over{padding-left:2em;background:linear-gradient(to right,transparent,var(--bg) 1.7em)}
+.listen-menu{position:absolute;z-index:5;min-width:160px;background:var(--bg);border:1px solid var(--rule);padding:4px 0;font-size:var(--fs-d);line-height:1.55}
+.listen-menu[hidden]{display:none}
+.listen-menu a{display:block;padding:6px 16px}
+.listen-menu a:hover,.listen-menu a:focus-visible{color:var(--accent);text-decoration:none}
+@media (prefers-reduced-motion:reduce){.cue{transition:none}}
+
 /* Contact */
 .contact{row-gap:8px;font-size:clamp(16px,4.2vw,20px);line-height:1.25}
 .contact .email{color:var(--accent)}
