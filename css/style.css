@@ -1,8 +1,8 @@
 /* Studio Teclas: un solo foglio per index.html e pictures.html */
+@font-face{font-family:"Ruda";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/ruda-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Ruda";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/ruda-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Victor Mono";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/victor-mono-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Victor Mono";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/victor-mono-latin-ext-400-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Victor Mono";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/victor-mono-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Victor Mono";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/victor-mono-latin-ext-600-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Victor Mono";font-weight:400;font-style:italic;font-display:swap;src:url("../fonts/victor-mono-latin-400-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Victor Mono";font-weight:400;font-style:italic;font-display:swap;src:url("../fonts/victor-mono-latin-ext-400-italic.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
@@ -10,6 +10,7 @@
   --bg:#111111;--text:#f2f2f2;--muted:#9a9a9a;--rule:#2a2a2a;
   --accent: #fbbf24; /* alternative: ambra #ffb000, arancio #ff6a2b */
   --mono:"Victor Mono",ui-monospace,monospace;
+  --title:"Ruda",system-ui,sans-serif;
 
   /* impaginazione */
   --margin:24px;--gutter:24px;--gap:64px;--header:56px;
@@ -29,7 +30,7 @@ html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font:400 var(--fs-d)/1.55 var(--mono);-webkit-font-smoothing:antialiased}
 img{display:block}
 ul{list-style:none}
-h1,h2,h3{font-weight:600}
+h1,h2,h3{font-weight:400}
 a{color:inherit;text-decoration:none}
 a:hover,a:focus-visible,a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offset:4px}
@@ -41,7 +42,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offse
 /* ---------- intestazione ---------- */
 .site-header{position:fixed;z-index:10;inset:0 0 auto;height:var(--header);background:var(--bg);box-shadow:0 1px 0 var(--rule);transition:background-color .2s,box-shadow .2s}
 .site-header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
-.site-name{font-family:var(--mono);font-weight:600;white-space:nowrap;transition:opacity .2s}
+.site-name{font-family:var(--title);font-weight:400;white-space:nowrap;transition:opacity .2s}
 .site-header nav{display:flex;gap:16px;font:400 15px/1.5 var(--mono)}
 .site-header .wide,.site-header .mid{display:none}
 .site-header.over-hero{background:transparent;box-shadow:0 1px 0 transparent}
@@ -57,11 +58,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offse
 @media (prefers-reduced-motion:reduce){.site-header,.site-name{transition:none}}
 
 /* ---------- apertura ---------- */
-/* --k: 1 / larghezza del testo in em (Victor Mono 600, -0.03em), cosi' le
+/* --k: 1 / larghezza del testo in em (Ruda 400, -0.02em), cosi' le
    lettere vanno da bordo a bordo della griglia. --top: altezza, dal fondo,
    a cui arrivano le lettere; foto e velo si regolano su questa misura. */
 .hero{
-  --k:.13628;--base:64px;--zoom:118%;--lines:.87;
+  --k:.17482;--base:64px;--zoom:118%;--lines:.77;
   --fs:calc(min(1200px,100vw - 2*var(--margin))*var(--k));
   --top:calc(var(--base) + var(--fs)*var(--lines));
   position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--bg)
@@ -81,31 +82,56 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offse
 .hero .wrap{position:absolute;z-index:1;inset:auto 0 var(--base);container-type:inline-size}
 .hero h1{
   font-size:var(--fs);font-size:calc(100cqi*var(--k));
-  font-family:var(--mono);font-weight:600;
-  line-height:.9;letter-spacing:-.03em;color:var(--accent);white-space:nowrap;
-  text-indent:-.046em;       /* toglie il bianco a sinistra della S */
-  margin-bottom:-.025em      /* la base delle lettere, non il riquadro, sta a --base */
+  font-family:var(--title);font-weight:400;
+  line-height:.9;letter-spacing:-.02em;color:var(--accent);white-space:nowrap;
+  text-indent:-.0313em;      /* toglie il bianco a sinistra della S */
+  margin-bottom:-.137em      /* la base delle lettere, non il riquadro, sta a --base */
 }
 @media (max-width:767px){.hero{--base:48px}}
+/* sotto 360 px il titolo alza la foto: 29% tiene IRON dentro il bordo sinistro */
+@media (max-width:359px){.hero img{object-position:29% 100%}}
 @media (max-width:1023px) and (orientation:portrait){
-  .hero{--k:.29559;--lines:1.77;--zoom:100%}
+  .hero{--k:.3670;--lines:1.67;--zoom:100%}
   .hero h1 span{display:block}
-  .hero h1 span + span{text-indent:-.011em}
+  .hero h1 span + span{text-indent:0}
 }
 
 /* ---------- sezioni ---------- */
 .section{margin-top:var(--gap);border-top:1px solid var(--rule);padding-top:24px;scroll-margin-top:calc(var(--header) + 1px)}
 .section:focus{outline:none}
-.section-title{font-family:var(--mono);font-weight:600;font-size:var(--fs-b);line-height:1.1;margin-bottom:48px}
+.section-title{font-family:var(--title);font-weight:400;font-size:var(--fs-b);line-height:1.1;margin-bottom:48px}
 .gallery-page{padding-top:var(--header)}
 .gallery-page .section{margin-top:64px}
 @media (min-width:768px){.gallery-page .section{margin-top:96px}}
 
 /* Services */
 .services{row-gap:48px}
-.services .number{font:400 var(--fs-e)/1.5 var(--mono);color:var(--accent);margin-bottom:16px}
-.services h3{font-family:var(--mono);font-weight:600;font-size:var(--fs-c);line-height:1.25;margin-bottom:8px}
-.services h3 + p{color:var(--muted)}
+.services .icon{display:block;width:122px;height:122px;margin-bottom:24px;fill:var(--accent);overflow:hidden}
+.icon .cut{fill:var(--bg)}
+.icon rect,.icon .reel{transform-box:fill-box;transform-origin:center}
+.icon .blades{transform-origin:60px 60px}
+.icon .blades path{stroke:var(--bg);stroke-width:2.5;transform:translate(-20.8px,-12px)}
+.play{--cycle:7.5s;--turn:0s;--times:3}
+.icon-photo.play{--turn:2.5s}
+.icon-video.play{--turn:5s}
+.play rect{animation:sound var(--cycle) ease-in-out var(--turn) var(--times)}
+.play rect:nth-child(3n+2){animation-name:sound-b}
+.play rect:nth-child(3n){animation-name:sound-c}
+.play .blades{animation:turn var(--cycle) var(--turn) var(--times)}
+.play .blades path{animation:shutter var(--cycle) var(--turn) var(--times)}
+.play .reel{animation:reel var(--cycle) cubic-bezier(.45,0,.3,1) var(--turn) var(--times)}
+.play .rec{animation:rec var(--cycle) step-end var(--turn) var(--times)}
+@keyframes sound{0%,32%,100%{transform:none}4%{transform:scaleY(.25)}9%{transform:scaleY(1.25)}14%{transform:scaleY(.45)}19%{transform:scaleY(1.1)}24%{transform:scaleY(.3)}28%{transform:scaleY(1.25)}}
+@keyframes sound-b{0%,32%,100%{transform:none}4%{transform:scaleY(1.08)}9%{transform:scaleY(.3)}14%{transform:scaleY(1.08)}19%{transform:scaleY(.45)}24%{transform:scaleY(.95)}28%{transform:scaleY(.25)}}
+@keyframes sound-c{0%,32%,100%{transform:none}4%{transform:scaleY(.55)}9%{transform:scaleY(1.35)}14%{transform:scaleY(.25)}19%{transform:scaleY(1.3)}24%{transform:scaleY(.5)}28%{transform:scaleY(1.35)}}
+@keyframes shutter{0%,32%,100%{transform:translate(-20.8px,-12px)}5%{transform:translate(-30.3px,-17.5px)}9%,11%{transform:none}16%,20%{transform:translate(-30.3px,-17.5px)}24%,26%{transform:none}}
+@keyframes turn{0%,32%,100%{transform:none}9%,11%{transform:rotate(50deg)}18%{transform:none}24%,26%{transform:rotate(50deg)}}
+@keyframes rec{0%,33%,100%{opacity:1}5%{opacity:0}10%{opacity:1}15%{opacity:0}20%{opacity:1}25%{opacity:0}30%{opacity:1}}
+@keyframes reel{0%{transform:none}33%,100%{transform:rotate(720deg)}}
+@media (max-width:767px){.services .icon{width:99px;height:99px}.icon.play{--cycle:4.5s;--turn:0s}}
+@media (prefers-reduced-motion:reduce){.icon *{animation:none!important}}
+.services h3{font-family:var(--title);font-weight:400;font-size:var(--fs-c);line-height:1.25;margin-bottom:8px}
+.services h3 + p{color:#c8c8c8}
 @media (min-width:768px){.services > *{grid-column:span 4}}
 
 /* Team */
@@ -122,7 +148,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offse
 .recordings{column-gap:var(--gutter)}
 .label{break-inside:avoid;margin-bottom:32px}
 .label:last-child{margin-bottom:0}
-.label h3{font:400 var(--fs-d)/1.55 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:16px}
+.label h3{font:600 var(--fs-d)/1.55 var(--title);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:16px}
 .label li + li{margin-top:8px}
 .label span{color:var(--muted)}
 .label small{font-family:var(--mono);font-style:italic;font-size:var(--fs-e);line-height:1.5;color:var(--muted)}
